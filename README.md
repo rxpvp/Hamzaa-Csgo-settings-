@@ -4,847 +4,627 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAMZAA | ESPORTS</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<title>HAMZAA — PLAYER PROFILE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
 :root{
---red:#ed263c;
---bg:#080809;
---card:#111114;
---border:#252529;
+ --bg:#080a09;--surface:#0e120f;--card:#111713;
+ --line:rgba(255,255,255,.075);--text:#edf1ed;
+ --muted:#78847b;--green:#b9f36b;--green2:#8acb42;
+ --radius:16px;
 }
-
-html{scroll-behavior:smooth}
-
-body{
-background:var(--bg);
-color:white;
-font-family:Inter,Arial,sans-serif;
-overflow-x:hidden;
-}
-
-body:before{
-content:"";
-position:fixed;
-inset:0;
-pointer-events:none;
-z-index:-1;
-background:
-radial-gradient(ellipse at 50% 5%,#8d101b22,transparent 45%),
-radial-gradient(ellipse at 100% 60%,#ed263c0a,transparent 35%);
-}
-
-header{
-height:80px;
-padding:0 8%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--border);
-background:#080809ed;
-backdrop-filter:blur(15px);
-position:sticky;
-top:0;
-z-index:100;
-}
-
-.logo{
-font-family:Orbitron;
-font-size:25px;
-font-weight:900;
-letter-spacing:3px;
-}
-
-.logo span{color:var(--red)}
-
-nav{
-display:flex;
-gap:27px;
-}
-
-nav a{
-color:#888;
-text-decoration:none;
-font-size:10px;
-font-weight:800;
-letter-spacing:1.5px;
-transition:.3s;
-}
-
-nav a:hover{color:var(--red)}
-
-.online{
-font-size:10px;
-color:#aaa;
-letter-spacing:1px;
-}
-
-.online i{
-display:inline-block;
-height:7px;
-width:7px;
-background:#35e68b;
-border-radius:50%;
-margin-right:8px;
-box-shadow:0 0 12px #35e68b;
-}
-
-.hero{
-min-height:570px;
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:80px 20px;
-overflow:hidden;
-border-bottom:1px solid #202024;
-}
-
-.hero:before{
-content:"";
-position:absolute;
-width:650px;
-height:650px;
-border-radius:50%;
-background:#ed263c0b;
-filter:blur(90px);
-}
-
-.hero:after{
-content:"";
-position:absolute;
-width:1px;
-height:100%;
-background:linear-gradient(transparent,#ed263c55,transparent);
-left:50%;
-top:0;
-opacity:.35;
-}
-
-.hero-content{
-position:relative;
-z-index:2;
-animation:appear 1s ease;
-}
-
-@keyframes appear{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-.tag{
-display:inline-block;
-padding:10px 18px;
-border:1px solid #70232e;
-background:#ed263c0d;
-color:#ff6473;
-font-size:10px;
-letter-spacing:3px;
-font-weight:800;
-}
-
-.hero h1{
-font-family:Orbitron;
-font-size:clamp(65px,12vw,125px);
-font-weight:900;
-letter-spacing:-7px;
-margin:30px 0 18px;
-line-height:1;
-}
-
-.hero h1 span{
-color:var(--red);
-text-shadow:0 0 25px #ed263c77,0 0 70px #ed263c33;
-}
-
-.hero-sub{
-font-size:12px;
-color:#888;
-letter-spacing:3px;
-font-weight:700;
-}
-
-.hero-desc{
-max-width:480px;
-margin:22px auto 0;
-color:#777;
-font-size:13px;
-line-height:1.9;
-}
-
-.buttons{
-display:flex;
-justify-content:center;
-gap:13px;
-margin-top:32px;
-flex-wrap:wrap;
-}
-
-.btn{
-padding:15px 25px;
-text-decoration:none;
-font-size:10px;
-font-weight:900;
-letter-spacing:1.5px;
-transition:.3s;
-}
-
-.btn-red{
-background:var(--red);
-color:white;
-box-shadow:0 0 25px #ed263c22;
-}
-
-.btn-red:hover{
-transform:translateY(-4px);
-box-shadow:0 0 35px #ed263c77;
-}
-
-.btn-outline{
-border:1px solid #444;
-color:white;
-}
-
-.btn-outline:hover{
-border-color:var(--red);
-color:var(--red);
-transform:translateY(-4px);
-}
-
-.line{
-width:60px;
-height:2px;
-background:var(--red);
-margin:35px auto 0;
-box-shadow:0 0 15px var(--red);
-}
-
-.stats{
-max-width:1050px;
-margin:-1px auto 0;
-display:grid;
-grid-template-columns:repeat(4,1fr);
-border:1px solid var(--border);
-background:#101012;
-}
-
-.stat{
-padding:28px 15px;
-text-align:center;
-border-right:1px solid var(--border);
-transition:.3s;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 5%,#b9f36b0b,transparent 35%),radial-gradient(ellipse at 85% 50%,#b9f36b08,transparent 35%)}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--green);color:#080a09}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.loader{position:fixed;inset:0;background:#080a09;z-index:100;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center}
+.loader-logo{font-size:35px;font-weight:700;letter-spacing:-2px}
+.loader-logo span{color:var(--green)}
+.loader-line{width:180px;height:2px;background:#202820;margin:22px auto;overflow:hidden}
+.loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--green);animation:load 1s ease-in-out infinite}
+.loader-label{font:9px 'DM Mono';color:var(--muted);letter-spacing:3px}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.cursor-glow{position:fixed;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,#b9f36b0b,transparent 68%);pointer-events:none;transform:translate(-50%,-50%);z-index:-1}
+header{position:sticky;top:0;z-index:30;background:#080a09d9;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+nav{width:min(1160px,calc(100% - 44px));height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:21px;font-weight:700;letter-spacing:-1px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);font:10px 'DM Mono';transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.nav-status{font:9px 'DM Mono';color:var(--green);display:flex;align-items:center;gap:9px}
+.online-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #b9f36b;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px #b9f36b}}
+.btn{border:1px solid var(--line);background:#ffffff05;color:var(--text);padding:12px 16px;border-radius:8px;font:10px 'DM Mono';transition:.25s}
+.btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);background:#b9f36b0c}
+.btn.primary{background:var(--green);color:#10150c;border-color:var(--green)}
+.btn.primary:hover{background:#d0ff8d;color:#10150c;box-shadow:0 8px 30px #b9f36220}
+.hero{min-height:570px;padding:105px 0 75px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+.hero-top{display:flex;align-items:center;gap:12px}
+.tag{font:9px 'DM Mono';color:var(--green);border:1px solid #b9f36235;padding:8px 11px;border-radius:4px;background:#b9f36208;letter-spacing:1px}
+.hero h1{font-size:clamp(85px,15vw,165px);letter-spacing:-.105em;line-height:.9;margin:35px 0 30px;font-weight:700}
+.hero h1 span{color:transparent;-webkit-text-stroke:1px #e9eee97a}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hero-desc{max-width:390px;color:var(--muted);font-size:14px;line-height:1.9}
+.hero-meta{display:flex;gap:35px}
+.meta small{font:9px 'DM Mono';color:var(--muted)}
+.meta strong{display:block;margin-top:8px;font-size:12px}
+.hero-actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.hero-watermark{position:absolute;right:0;top:90px;font:10px 'DM Mono';color:#ffffff19;writing-mode:vertical-rl;letter-spacing:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:27px 24px;border-right:1px solid var(--line)}
 .stat:last-child{border:0}
+.stat small{font:9px 'DM Mono';color:var(--muted);letter-spacing:1px}
+.stat strong{display:block;font-size:32px;margin-top:9px;letter-spacing:-1px}
+.stat em{font:10px 'DM Mono';font-style:normal;color:var(--green)}
+section{padding:90px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}
+.section-index{font:10px 'DM Mono';color:var(--green)}
+.section-head h2{font-size:34px;letter-spacing:-1.5px;margin-top:10px}
+.section-head p{font:9px 'DM Mono';color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(145deg,#141a15,#0e120f);border:1px solid var(--line);border-radius:var(--radius);padding:25px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#b9f36242;transform:translateY(-3px)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.card-head h3{font-size:13px;font-weight:600}
+.card-head span{font:9px 'DM Mono';color:var(--muted)}
+.row{min-height:55px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row label{font-size:12px;color:#aab3ab}
+.value{font:11px 'DM Mono';color:var(--text)}
+.copy{color:var(--green);font:9px 'DM Mono';padding:8px 11px;background:#b9f36208;border:1px solid #b9f36230;border-radius:5px;transition:.2s}
+.copy:hover{background:var(--green);color:#10150c}
+.control{margin:17px 0}
+.control label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number],input[type=text],select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#090d0a;color:var(--text);border-radius:7px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+select option{background:#111713}
+.color-options{display:flex;gap:10px;flex-wrap:wrap}
+.color{width:25px;height:25px;border-radius:50%;border:2px solid #ffffff30;transition:.2s}
+.color:hover{transform:scale(1.2)}
+.color.selected{outline:2px solid var(--green);outline-offset:3px}
 
-.stat:hover{
-background:#1b1114;
+/* CROSSHAIR PREVIEW */
+.aim-preview{height:260px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:10px;background-color:#171e19;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:25px 25px}
+.aim-preview:before{content:"LIVE PREVIEW";position:absolute;top:15px;left:15px;font:9px 'DM Mono';color:#859187}
+#crosshairPreview{position:relative;width:100px;height:100px;--crosshair-color:#b9f36b;--crosshair-length:12px;--crosshair-thickness:2px;--crosshair-gap:5px;--crosshair-dot:0px;--crosshair-outline:0px;filter:drop-shadow(0 0 3px var(--crosshair-color))}
+#crosshairPreview .arm{position:absolute;background:var(--crosshair-color);box-shadow:0 0 0 var(--crosshair-outline) #000}
+#crosshairPreview .top,#crosshairPreview .bottom{width:var(--crosshair-thickness);height:var(--crosshair-length);left:50%;transform:translateX(-50%)}
+#crosshairPreview .top{bottom:calc(50% + var(--crosshair-gap))}
+#crosshairPreview .bottom{top:calc(50% + var(--crosshair-gap))}
+#crosshairPreview .left,#crosshairPreview .right{height:var(--crosshair-thickness);width:var(--crosshair-length);top:50%;transform:translateY(-50%)}
+#crosshairPreview .left{right:calc(50% + var(--crosshair-gap))}
+#crosshairPreview .right{left:calc(50% + var(--crosshair-gap))}
+#crosshairPreview .center-dot{position:absolute;width:var(--crosshair-dot);height:var(--crosshair-dot);background:var(--crosshair-color);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.code-output{margin-top:17px;padding:14px;border:1px solid var(--line);background:#090d0a;border-radius:7px}
+.code-output small{font:9px 'DM Mono';color:var(--muted)}
+.code-line{display:flex;align-items:center;gap:8px;margin-top:9px}
+.code-line input{font:10px 'DM Mono';min-width:0}
+.code-help{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.big-result{font-size:48px;color:var(--green);font-weight:700;letter-spacing:-2px;margin:12px 0}
+.result-label{font:9px 'DM Mono';color:var(--muted);letter-spacing:1px}
+.calculator-info{font-size:11px;color:var(--muted);line-height:1.8}
+.reaction-area{height:245px;border:1px solid var(--line);border-radius:12px;background:#121713;display:grid;place-items:center;text-align:center;transition:background .2s}
+.reaction-area.wait{background:#7d3030}
+.reaction-area.go{background:#286d3d}
+.reaction-area p{font-size:13px;margin-bottom:17px}
+.reaction-area button{min-width:145px}
+.command{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.command:last-child{border:0}
+.command code{font:11px 'DM Mono';color:#c6d1c8;overflow-wrap:anywhere}
+.command small{display:block;font:9px 'DM Mono';color:var(--muted);margin-bottom:6px}
+.hardware-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.hardware-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:23px;transition:.3s}
+.hardware-item:hover{transform:translateY(-4px);border-color:#b9f36250}
+.hardware-item small{font:9px 'DM Mono';color:var(--muted)}
+.hardware-item strong{display:block;margin-top:15px;font-size:13px}
+footer{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--muted);font:9px 'DM Mono'}
+footer strong{font:700 19px 'Space Grotesk';color:var(--text)}
+footer strong span{color:var(--green)}
+.toast{position:fixed;bottom:25px;right:25px;z-index:60;padding:14px 19px;border:1px solid #b9f36240;border-radius:8px;background:#141b14;color:var(--green);font:10px 'DM Mono';opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:750px){
+ .wrap,nav{width:calc(100% - 32px)}
+ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:16px 0}
+ .nav-links{order:3;width:100%;gap:18px;overflow-x:auto;padding:8px 0}
+ .nav-status{font-size:8px}
+ .hero{min-height:480px;padding:75px 0}
+ .hero h1{letter-spacing:-.08em}
+ .hero-meta{gap:20px;flex-wrap:wrap}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .grid{grid-template-columns:1fr}
+ .hardware-grid{grid-template-columns:1fr 1fr}
+ section{padding:65px 0}
+ .section-head h2{font-size:27px}
+ .section-head p{display:none}
 }
-
-.stat small{
-color:#777;
-font-size:9px;
-letter-spacing:2px;
-font-weight:800;
-}
-
-.stat strong{
-display:block;
-font-family:Orbitron;
-font-size:27px;
-margin-top:13px;
-}
-
-.stat strong span{color:var(--red)}
-
-section{
-max-width:1050px;
-margin:105px auto;
-padding:0 20px;
-scroll-margin-top:100px;
-}
-
-.heading{
-display:flex;
-align-items:center;
-gap:18px;
-}
-
-.number{
-font-family:Orbitron;
-color:var(--red);
-font-size:12px;
-font-weight:800;
-}
-
-.heading h2{
-font-family:Orbitron;
-font-size:25px;
-letter-spacing:1px;
-}
-
-.section-desc{
-color:#777;
-font-size:12px;
-margin-top:13px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:17px;
-margin-top:30px;
-}
-
-.card{
-background:linear-gradient(145deg,#151518,#0e0e10);
-border:1px solid #29292e;
-padding:26px;
-position:relative;
-overflow:hidden;
-transition:.3s;
-}
-
-.card:before{
-content:"";
-position:absolute;
-height:2px;
-width:0;
-background:var(--red);
-top:0;
-left:0;
-transition:.4s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-border-color:#65232d;
-}
-
-.card:hover:before{width:100%}
-
-.card h3{
-font-family:Orbitron;
-font-size:13px;
-letter-spacing:1px;
-margin-bottom:20px;
-}
-
-.setting{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:15px 0;
-border-bottom:1px solid #26262a;
-}
-
-.setting:last-child{border:0}
-
-.setting span{
-color:#888;
-font-size:12px;
-}
-
-.value{
-color:white;
-font-size:12px;
-font-weight:800;
-}
-
-.copy{
-background:#281015;
-border:1px solid #68242e;
-color:#ff6473;
-padding:9px 12px;
-font-size:9px;
-font-weight:900;
-cursor:pointer;
-transition:.2s;
-}
-
-.copy:hover{
-background:var(--red);
-color:white;
-}
-
-.crosshair-area{
-height:190px;
-margin-top:15px;
-background-color:#19191c;
-background-image:
-linear-gradient(#ffffff08 1px,transparent 1px),
-linear-gradient(90deg,#ffffff08 1px,transparent 1px);
-background-size:25px 25px;
-display:grid;
-place-items:center;
-border:1px solid #303035;
-}
-
-.crosshair{
-width:28px;
-height:28px;
-position:relative;
-filter:drop-shadow(0 0 5px #55ff65);
-}
-
-.crosshair:before,.crosshair:after{
-content:"";
-position:absolute;
-background:#55ff65;
-}
-
-.crosshair:before{
-width:2px;
-height:28px;
-left:13px;
-}
-
-.crosshair:after{
-width:28px;
-height:2px;
-top:13px;
-}
-
-.hardware{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-margin-top:30px;
-}
-
-.hardware-item{
-background:#121215;
-border:1px solid var(--border);
-padding:23px;
-transition:.3s;
-}
-
-.hardware-item:hover{
-border-color:var(--red);
-}
-
-.hardware-item small{
-color:#777;
-font-size:9px;
-letter-spacing:2px;
-}
-
-.hardware-item strong{
-display:block;
-font-size:13px;
-margin-top:10px;
-}
-
-.setup-label{
-display:inline-block;
-margin-top:10px;
-color:#ff6574;
-font-size:9px;
-letter-spacing:1px;
-}
-
-footer{
-border-top:1px solid var(--border);
-padding:40px 8%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-color:#666;
-font-size:10px;
-}
-
-footer strong{
-font-family:Orbitron;
-font-size:20px;
-color:white;
-letter-spacing:2px;
-}
-
-footer strong span{color:var(--red)}
-
-.toast{
-position:fixed;
-bottom:25px;
-right:25px;
-background:#151518;
-border:1px solid var(--red);
-padding:15px 22px;
-color:white;
-font-size:11px;
-font-weight:800;
-z-index:200;
-opacity:0;
-transform:translateY(20px);
-transition:.3s;
-pointer-events:none;
-}
-
-.toast.show{
-opacity:1;
-transform:translateY(0);
-}
-
-@media(max-width:700px){
-header{padding:0 5%;height:70px}
-nav{gap:10px}
-nav a{font-size:8px}
-.online{display:none}
-.logo{font-size:20px}
-.hero{min-height:500px}
-.hero h1{font-size:65px;letter-spacing:-4px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.stat:nth-child(2){border-right:0}
-.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--border)}
-.grid,.hardware{grid-template-columns:1fr}
-section{margin:75px auto}
-.heading h2{font-size:19px}
-footer{flex-wrap:wrap}
-}
-
-@media(max-width:390px){
-nav{gap:7px}
-nav a{font-size:7px}
-.logo{font-size:17px}
-}
+@media(max-width:400px){.hero h1{font-size:78px}.stat{padding:20px 14px}.hardware-item{padding:17px}}
 </style>
 </head>
-
 <body>
 
+<div class="loader" id="loader">
+ <div class="loader-content">
+  <div class="loader-logo">HAMZAA<span>.</span></div>
+  <div class="loader-line"></div>
+  <div class="loader-label">LOADING PLAYER PROFILE</div>
+ </div>
+</div>
+<div class="cursor-glow" id="glow"></div>
+
 <header>
-<div class="logo">HAMZAA<span>.</span></div>
-
 <nav>
-<a href="#mouse">MOUSE</a>
-<a href="#crosshair">AIM</a>
-<a href="#video">VIDEO</a>
-<a href="#hardware">SETUP</a>
+ <a href="#" class="logo">HAMZAA<span>.</span></a>
+ <div class="nav-links">
+  <a href="#mouse">MOUSE</a><a href="#aim-section">AIM</a>
+  <a href="#calculator">DPI</a><a href="#trainer">TRAINER</a>
+  <a href="#commands">COMMANDS</a><a href="#setup">SETUP</a>
+ </div>
+ <div class="nav-status"><i class="online-dot"></i> ONLINE</div>
 </nav>
-
-<div class="online"><i></i> PLAYER PROFILE</div>
 </header>
 
+<main class="wrap">
 <div class="hero">
-<div class="hero-content">
-
-<div class="tag">INDEPENDENT ESPORTS PROFILE</div>
-
-<h1>HAM<span>ZAA</span></h1>
-
-<div class="hero-sub">COUNTER-STRIKE 2 / COMPETITIVE</div>
-
-<p class="hero-desc">
-Welcome to my personal CS2 profile.
-Explore my competitive settings, crosshair, video configuration and hardware.
-</p>
-
-<div class="buttons">
-<a href="#mouse" class="btn btn-red">EXPLORE SETTINGS ↗</a>
-<a href="#crosshair" class="btn btn-outline">MY CROSSHAIR</a>
-</div>
-
-<div class="line"></div>
-
-</div>
+ <div class="hero-top"><span class="tag">PLAYER PROFILE / 001</span><span class="tag">CS2</span></div>
+ <h1>HAM<span>ZAA</span></h1>
+ <div class="hero-bottom">
+  <p class="hero-desc">Personal Counter-Strike 2 player archive. My settings, equipment and tools. Everything in one place.</p>
+  <div class="hero-meta">
+   <div class="meta"><small>GAME</small><strong>COUNTER-STRIKE 2</strong></div>
+   <div class="meta"><small>REGION</small><strong>EUROPE</strong></div>
+   <div class="meta"><small>SEASON</small><strong>2026</strong></div>
+  </div>
+ </div>
+ <div class="hero-actions">
+  <a href="#mouse" class="btn primary">EXPLORE PROFILE ↗</a>
+  <button class="btn" onclick="copyAll()">COPY ALL SETTINGS</button>
+ </div>
+ <div class="hero-watermark">HAMZAA / PLAYER ARCHIVE</div>
 </div>
 
 <div class="stats">
-
-<div class="stat">
-<small>MOUSE DPI</small>
-<strong>800</strong>
+ <div class="stat"><small>MOUSE DPI</small><strong id="statDpi">800</strong></div>
+ <div class="stat"><small>SENSITIVITY</small><strong id="statSens">1.25</strong></div>
+ <div class="stat"><small>EFFECTIVE DPI</small><strong id="statEdpi">1000</strong></div>
+ <div class="stat"><small>POLLING RATE</small><strong>1000 <em>HZ</em></strong></div>
 </div>
 
-<div class="stat">
-<small>SENSITIVITY</small>
-<strong>1.25</strong>
-</div>
-
-<div class="stat">
-<small>EDPI</small>
-<strong>1000</strong>
-</div>
-
-<div class="stat">
-<small>POLLING RATE</small>
-<strong>1000 <span>HZ</span></strong>
-</div>
-
-</div>
-
-<section id="mouse">
-
-<div class="heading">
-<div class="number">01 /</div>
-<h2>MOUSE SETTINGS</h2>
-</div>
-
-<p class="section-desc">My personal competitive mouse configuration.</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>01. MAIN CONFIGURATION</h3>
-
-<div class="setting">
-<span>DPI</span>
-<button class="copy" onclick="copyText('800')">800 · COPY</button>
-</div>
-
-<div class="setting">
-<span>Sensitivity</span>
-<button class="copy" onclick="copyText('1.25')">1.25 · COPY</button>
-</div>
-
-<div class="setting">
-<span>eDPI</span>
-<button class="copy" onclick="copyText('1000')">1000 · COPY</button>
-</div>
-
-<div class="setting">
-<span>Polling Rate</span>
-<button class="copy" onclick="copyText('1000 Hz')">1000 HZ · COPY</button>
-</div>
-</div>
-
-<div class="card">
-<h3>02. EXTRA SETTINGS</h3>
-
-<div class="setting">
-<span>Zoom Sensitivity</span>
-<strong class="value">1.00</strong>
-</div>
-
-<div class="setting">
-<span>Windows Speed</span>
-<strong class="value">6 / 11</strong>
-</div>
-
-<div class="setting">
-<span>Raw Input</span>
-<strong class="value">ON</strong>
-</div>
-
-<div class="setting">
-<span>Mouse Acceleration</span>
-<strong class="value">OFF</strong>
-</div>
-</div>
-
-</div>
+<section id="mouse" class="reveal">
+ <div class="section-head"><div><div class="section-index">01 / CONTROL</div><h2>Mouse settings</h2></div><p>INPUT CONFIGURATION</p></div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-head"><h3>Main configuration</h3><span>01 — 02</span></div>
+   <div class="row"><label>DPI</label><button class="copy" onclick="copyText('800')">800 / COPY</button></div>
+   <div class="row"><label>Sensitivity</label><button class="copy" onclick="copyText('1.25')">1.25 / COPY</button></div>
+   <div class="row"><label>eDPI</label><span class="value">1000</span></div>
+   <div class="row"><label>Polling rate</label><span class="value">1000 HZ</span></div>
+  </div>
+  <div class="card">
+   <div class="card-head"><h3>Additional settings</h3><span>02 — 02</span></div>
+   <div class="row"><label>Zoom sensitivity</label><span class="value">1.00</span></div>
+   <div class="row"><label>Windows speed</label><span class="value">6 / 11</span></div>
+   <div class="row"><label>Raw input</label><span class="value">ON</span></div>
+   <div class="row"><label>Mouse acceleration</label><span class="value">OFF</span></div>
+  </div>
+ </div>
 </section>
 
-<section id="crosshair">
+<section id="aim-section" class="reveal">
+ <div class="section-head"><div><div class="section-index">02 / PRECISION</div><h2>Crosshair studio</h2></div><p>BUILD YOUR OWN CROSSHAIR</p></div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-head"><h3>Customize</h3><span>LIVE EDITOR</span></div>
 
-<div class="heading">
-<div class="number">02 /</div>
-<h2>CROSSHAIR</h2>
-</div>
+   <div class="control">
+    <label>Crosshair style <span id="styleVal">Classic Static</span></label>
+    <select id="style" onchange="updateAim()">
+     <option value="4">Classic Static</option>
+     <option value="5">Classic Dynamic</option>
+     <option value="2">Classic Static (Legacy)</option>
+     <option value="3">Classic Dynamic (Legacy)</option>
+    </select>
+   </div>
+   <div class="control">
+    <label>Length <span id="lengthVal">12</span></label>
+    <input id="length" type="range" min="0" max="20" step=".5" value="12" oninput="updateAim()">
+   </div>
+   <div class="control">
+    <label>Gap <span id="gapVal">-3</span></label>
+    <input id="gap" type="range" min="-10" max="10" step=".5" value="-3" oninput="updateAim()">
+   </div>
+   <div class="control">
+    <label>Thickness <span id="thickVal">2</span></label>
+    <input id="thickness" type="range" min=".5" max="5" step=".5" value="2" oninput="updateAim()">
+   </div>
+   <div class="control">
+    <label>Center dot <span id="dotVal">OFF</span></label>
+    <select id="dotSize" onchange="updateAim()">
+     <option value="0">OFF</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option>
+    </select>
+   </div>
+   <div class="control">
+    <label>Outline <span id="outlineVal">ON</span></label>
+    <select id="outline" onchange="updateAim()">
+     <option value="0">OFF</option><option value="1" selected>ON</option>
+    </select>
+   </div>
+   <div class="control">
+    <label>Crosshair color</label>
+    <div class="color-options">
+     <button class="color selected" style="background:#b9f36b" onclick="setColor('#b9f36b',this)"></button>
+     <button class="color" style="background:#00ff00" onclick="setColor('#00ff00',this)"></button>
+     <button class="color" style="background:#00ffff" onclick="setColor('#00ffff',this)"></button>
+     <button class="color" style="background:#ff4141" onclick="setColor('#ff4141',this)"></button>
+     <button class="color" style="background:#ffffff" onclick="setColor('#ffffff',this)"></button>
+     <button class="color" style="background:#ff55cc" onclick="setColor('#ff55cc',this)"></button>
+    </div>
+   </div>
+   <div class="preset-row">
+    <button class="btn" onclick="preset('small')">SMALL</button>
+    <button class="btn" onclick="preset('classic')">CLASSIC</button>
+    <button class="btn" onclick="preset('dot')">DOT</button>
+    <button class="btn" onclick="preset('pro')">PRO STYLE</button>
+   </div>
+   <div class="hero-actions">
+    <button class="btn" onclick="resetAim()">RESET</button>
+    <button class="btn primary" onclick="generateCommands()">GENERATE COMMANDS ↗</button>
+   </div>
+  </div>
 
-<p class="section-desc">My personal aiming configuration.</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>CROSSHAIR CONFIGURATION</h3>
-
-<div class="setting">
-<span>Style</span>
-<strong class="value">STATIC</strong>
-</div>
-
-<div class="setting">
-<span>Color</span>
-<strong class="value">GREEN</strong>
-</div>
-
-<div class="setting">
-<span>Dot</span>
-<strong class="value">OFF</strong>
-</div>
-
-<div class="setting">
-<span>Crosshair Code</span>
-<button class="copy" onclick="copyText('INDSÆT_DIN_KODE')">COPY CODE</button>
-</div>
-</div>
-
-<div class="card">
-<h3>CROSSHAIR PREVIEW</h3>
-
-<div class="crosshair-area">
-<div class="crosshair"></div>
-</div>
-</div>
-
-</div>
+  <div class="card">
+   <div class="card-head"><h3>Crosshair preview</h3><span>LIVE / 001</span></div>
+   <div class="aim-preview">
+    <div id="crosshairPreview">
+     <span class="arm top"></span><span class="arm bottom"></span>
+     <span class="arm left"></span><span class="arm right"></span>
+     <span class="center-dot"></span>
+    </div>
+   </div>
+   <div class="code-output">
+    <small>CS2 CONSOLE COMMANDS</small>
+    <div class="code-line">
+     <input id="commandOutput" type="text" readonly placeholder="Generate commands...">
+     <button class="copy" onclick="copyCommands()">COPY</button>
+    </div>
+    <p class="code-help" id="codeStatus">Generate your commands, copy them and paste them into the CS2 console.</p>
+   </div>
+   <p class="code-help">Open the CS2 console with the console key (~), paste the copied commands and press Enter.</p>
+  </div>
+ </div>
 </section>
 
-<section id="video">
-
-<div class="heading">
-<div class="number">03 /</div>
-<h2>VIDEO SETTINGS</h2>
-</div>
-
-<p class="section-desc">Competitive display and graphics configuration.</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>DISPLAY CONFIGURATION</h3>
-
-<div class="setting">
-<span>Resolution</span>
-<strong class="value">1280 x 960</strong>
-</div>
-
-<div class="setting">
-<span>Aspect Ratio</span>
-<strong class="value">4:3</strong>
-</div>
-
-<div class="setting">
-<span>Refresh Rate</span>
-<strong class="value">75 HZ</strong>
-</div>
-
-<div class="setting">
-<span>Display Mode</span>
-<strong class="value">FULLSCREEN</strong>
-</div>
-</div>
-
-<div class="card">
-<h3>GRAPHICS CONFIGURATION</h3>
-
-<div class="setting">
-<span>Shadow Quality</span>
-<strong class="value">NOT SET</strong>
-</div>
-
-<div class="setting">
-<span>Texture Detail</span>
-<strong class="value">NOT SET</strong>
-</div>
-
-<div class="setting">
-<span>Anti-Aliasing</span>
-<strong class="value">NOT SET</strong>
-</div>
-
-<div class="setting">
-<span>V-Sync</span>
-<strong class="value">OFF</strong>
-</div>
-</div>
-
-</div>
+<section id="calculator" class="reveal">
+ <div class="section-head"><div><div class="section-index">03 / CALCULATOR</div><h2>DPI calculator</h2></div><p>FIND YOUR PERFECT EDPI</p></div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-head"><h3>Input values</h3><span>LIVE CALCULATION</span></div>
+   <div class="control"><label>DPI</label><input id="dpi" type="number" value="800" min="1" oninput="calculate()"></div>
+   <div class="control"><label>In-game sensitivity</label><input id="sens" type="number" value="1.25" min="0.01" step=".01" oninput="calculate()"></div>
+   <button class="btn" onclick="resetCalc()">RESET VALUES</button>
+  </div>
+  <div class="card">
+   <div class="card-head"><h3>Your result</h3><span>CALCULATED</span></div>
+   <div class="result-label">EFFECTIVE DPI</div><div class="big-result" id="edpi">1000</div>
+   <p class="calculator-info">eDPI is calculated by multiplying your DPI with your in-game sensitivity.</p>
+   <div class="row"><label>Formula</label><span class="value">DPI × SENS</span></div>
+   <div class="row"><label>Your eDPI</label><span class="value" id="formula">800 × 1.25</span></div>
+  </div>
+ </div>
 </section>
 
-<section id="hardware">
-
-<div class="heading">
-<div class="number">04 /</div>
-<h2>MY HARDWARE</h2>
-</div>
-
-<p class="section-desc">My gaming equipment and PC configuration.</p>
-
-<div class="hardware">
-
-<div class="hardware-item">
-<small>MOTHERBOARD</small>
-<strong>B550 Aorus Pro V2</strong>
-<div class="setup-label">PC COMPONENT</div>
-</div>
-
-<div class="hardware-item">
-<small>MONITOR</small>
-<strong>75 Hz</strong>
-<div class="setup-label">DISPLAY</div>
-</div>
-
-<div class="hardware-item">
-<small>RESOLUTION</small>
-<strong>1920 x 1080</strong>
-<div class="setup-label">NATIVE RESOLUTION</div>
-</div>
-
-<div class="hardware-item">
-<small>VIEWMODEL FOV</small>
-<strong>68</strong>
-<div class="setup-label">IN-GAME SETTING</div>
-</div>
-
-</div>
-
-<div class="card" style="margin-top:18px">
-<h3>VIEWMODEL COMMANDS</h3>
-
-<div class="setting">
-<span>Viewmodel FOV</span>
-<button class="copy" onclick="copyText('viewmodel_fov 68')">COPY COMMAND</button>
-</div>
-</div>
-
+<section id="trainer" class="reveal">
+ <div class="section-head"><div><div class="section-index">04 / REFLEX</div><h2>Reaction trainer</h2></div><p>TEST YOUR REFLEXES</p></div>
+ <div class="grid">
+  <div class="reaction-area" id="reactionArea"><div><p id="reactionText">Ready to test your reaction?</p><button class="btn primary" id="reactionButton" onclick="reactionClick()">START TEST</button></div></div>
+  <div class="card">
+   <div class="card-head"><h3>Your results</h3><span>REACTION STATS</span></div>
+   <div class="result-label">LAST REACTION</div><div class="big-result" id="reactionResult">---</div>
+   <div class="row"><label>Personal best</label><span class="value" id="bestResult">---</span></div>
+   <div class="row"><label>Attempts</label><span class="value" id="attempts">0</span></div>
+   <p class="calculator-info" style="margin-top:15px">Wait until the box turns green. Click as quickly as possible.</p>
+  </div>
+ </div>
 </section>
 
-<footer>
-<strong>HAMZAA<span>.</span></strong>
-<div>COUNTER-STRIKE 2 / ESPORTS PROFILE</div>
-<div>© 2026 HAMZAA</div>
-</footer>
+<section id="commands" class="reveal">
+ <div class="section-head"><div><div class="section-index">05 / CONSOLE</div><h2>Command library</h2></div><p>QUICK COPY COMMANDS</p></div>
+ <div class="card">
+  <div class="command"><div><small>VIEWMODEL</small><code>viewmodel_fov 68</code></div><button class="copy" onclick="copyText('viewmodel_fov 68')">COPY ↗</button></div>
+  <div class="command"><div><small>FPS DISPLAY</small><code>cl_showfps 1</code></div><button class="copy" onclick="copyText('cl_showfps 1')">COPY ↗</button></div>
+  <div class="command"><div><small>FPS LIMIT</small><code>fps_max 0</code></div><button class="copy" onclick="copyText('fps_max 0')">COPY ↗</button></div>
+  <div class="command"><div><small>VOLUME</small><code>volume 0.5</code></div><button class="copy" onclick="copyText('volume 0.5')">COPY ↗</button></div>
+  <div class="command"><div><small>CROSSHAIR RECOIL</small><code>cl_crosshair_recoil 0</code></div><button class="copy" onclick="copyText('cl_crosshair_recoil 0')">COPY ↗</button></div>
+  <div class="command"><div><small>RADAR</small><code>cl_radar_scale 0.4</code></div><button class="copy" onclick="copyText('cl_radar_scale 0.4')">COPY ↗</button></div>
+ </div>
+</section>
 
-<div class="toast" id="toast">✓ COPIED TO CLIPBOARD</div>
+<section id="setup" class="reveal">
+ <div class="section-head"><div><div class="section-index">06 / EQUIPMENT</div><h2>My setup</h2></div><p>HARDWARE CONFIGURATION</p></div>
+ <div class="hardware-grid">
+  <div class="hardware-item"><small>MOTHERBOARD</small><strong>B550 Aorus Pro V2</strong></div>
+  <div class="hardware-item"><small>MONITOR</small><strong>75 Hz</strong></div>
+  <div class="hardware-item"><small>NATIVE RESOLUTION</small><strong>1920 × 1080</strong></div>
+  <div class="hardware-item"><small>VIEWMODEL FOV</small><strong>68</strong></div>
+ </div>
+</section>
+
+<footer><strong>HAMZAA<span>.</span></strong><span>PERSONAL PLAYER ARCHIVE</span><span>© 2026 / COUNTER-STRIKE 2</span></footer>
+</main>
+
+<div class="toast" id="toast">COPIED SUCCESSFULLY ✓</div>
 
 <script>
-let toastTimer;
+const $=id=>document.getElementById(id);
 
-function copyText(value){
-function success(){
-const toast=document.getElementById("toast");
-toast.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>{
-toast.classList.remove("show");
-},2000);
-}
-
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(value).then(success).catch(()=>{
-fallbackCopy(value,success);
+/* LOADER */
+window.addEventListener('load',()=>{
+ setTimeout(()=>$('loader').classList.add('hide'),800);
 });
-}else{
-fallbackCopy(value,success);
+
+/* CURSOR */
+const glow=$('glow');
+document.addEventListener('mousemove',e=>{
+ glow.style.left=e.clientX+'px';
+ glow.style.top=e.clientY+'px';
+});
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ACTIVE NAV */
+const navLinks=document.querySelectorAll('.nav-links a');
+const navObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   navLinks.forEach(link=>{
+    link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id);
+   });
+  }
+ });
+},{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('main section').forEach(s=>navObserver.observe(s));
+
+/* COPY */
+let toastTimer;
+function toast(message='COPIED SUCCESSFULLY ✓'){
+ $('toast').textContent=message;
+ $('toast').classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1800);
 }
+function copyText(value){
+ if(!value)return;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>toast()).catch(()=>fallback(value));
+ }else fallback(value);
+}
+function fallback(value){
+ const area=document.createElement('textarea');
+ area.value=value;
+ document.body.appendChild(area);
+ area.select();
+ try{document.execCommand('copy');toast()}
+ catch(e){alert('Copy failed')}
+ area.remove();
+}
+function copyAll(){
+ copyText('HAMZAA CS2 SETTINGS\nDPI: '+$('dpi').value+'\nSensitivity: '+$('sens').value+'\neDPI: '+(Number($('dpi').value)*Number($('sens').value))+'\nPolling rate: 1000 Hz\nViewmodel FOV: 68');
+}
+window.copyText=copyText;
+window.copyAll=copyAll;
+
+/* CROSSHAIR */
+let aimColor='#b9f36b';
+
+function getAim(){
+ return {
+  style:Number($('style').value),
+  length:Number($('length').value),
+  gap:Number($('gap').value),
+  thickness:Number($('thickness').value),
+  dot:Number($('dotSize').value),
+  outline:Number($('outline').value)
+ };
 }
 
-function fallbackCopy(value,callback){
-const input=document.createElement("textarea");
-input.value=value;
-input.style.position="fixed";
-input.style.opacity="0";
-document.body.appendChild(input);
-input.select();
+function updateAim(){
+ const c=getAim();
+ const preview=$('crosshairPreview');
 
-try{
-document.execCommand("copy");
-callback();
-}catch(e){
-alert("Kunne ikke kopiere. Prøv igen.");
+ $('lengthVal').textContent=c.length;
+ $('gapVal').textContent=c.gap;
+ $('thickVal').textContent=c.thickness;
+ $('dotVal').textContent=c.dot===0?'OFF':c.dot;
+ $('outlineVal').textContent=c.outline?'ON':'OFF';
+
+ const styleNames={2:'Classic Static (Legacy)',3:'Classic Dynamic (Legacy)',4:'Classic Static',5:'Classic Dynamic'};
+ $('styleVal').textContent=styleNames[c.style];
+
+ // Convert game-like values into preview pixels
+ const gapPixels=Math.max(0,8+c.gap*2);
+ const lengthPixels=c.length*2.2;
+ const thicknessPixels=Math.max(1,c.thickness*1.5);
+
+ preview.style.setProperty('--crosshair-color',aimColor);
+ preview.style.setProperty('--crosshair-length',lengthPixels+'px');
+ preview.style.setProperty('--crosshair-gap',gapPixels+'px');
+ preview.style.setProperty('--crosshair-thickness',thicknessPixels+'px');
+ preview.style.setProperty('--crosshair-dot',(c.dot*2)+'px');
+ preview.style.setProperty('--crosshair-outline',c.outline?'1px':'0px');
+}
+window.updateAim=updateAim;
+
+function setColor(value,button){
+ aimColor=value;
+ document.querySelectorAll('.color').forEach(el=>el.classList.remove('selected'));
+ button.classList.add('selected');
+ updateAim();
+}
+window.setColor=setColor;
+
+function preset(name){
+ const presets={
+  small:{style:4,length:3,gap:-3,thickness:1,dot:0,color:'#00ff00',outline:0},
+  classic:{style:4,length:5,gap:-2,thickness:1,dot:0,color:'#00ff00',outline:0},
+  dot:{style:4,length:0,gap:0,thickness:1,dot:2,color:'#ffffff',outline:0},
+  pro:{style:4,length:4,gap:-3,thickness:1,dot:0,color:'#00ff00',outline:1}
+ };
+ const p=presets[name];
+ if(!p)return;
+ $('style').value=p.style;
+ $('length').value=p.length;
+ $('gap').value=p.gap;
+ $('thickness').value=p.thickness;
+ $('dotSize').value=p.dot;
+ $('outline').value=p.outline;
+ aimColor=p.color;
+ document.querySelectorAll('.color').forEach(el=>{
+  el.classList.toggle('selected',el.style.backgroundColor===hexToRgb(p.color));
+ });
+ updateAim();
+}
+window.preset=preset;
+
+function hexToRgb(hex){
+ const n=hex.replace('#','');
+ return `rgb(${parseInt(n.slice(0,2),16)}, ${parseInt(n.slice(2,4),16)}, ${parseInt(n.slice(4,6),16)})`;
 }
 
-input.remove();
+function resetAim(){
+ $('style').value=4;
+ $('length').value=12;
+ $('gap').value=-3;
+ $('thickness').value=2;
+ $('dotSize').value=0;
+ $('outline').value=1;
+ aimColor='#b9f36b';
+ document.querySelectorAll('.color').forEach((el,i)=>el.classList.toggle('selected',i===0));
+ updateAim();
 }
+window.resetAim=resetAim;
+
+/* CS2 CONSOLE COMMANDS */
+function generateCommands(){
+ const c=getAim();
+ const rgb=aimColor.match(/\w\w/g).map(v=>parseInt(v,16));
+
+ const commands=[
+  `cl_crosshairstyle ${c.style}`,
+  `cl_crosshairsize ${c.length}`,
+  `cl_crosshairgap ${c.gap}`,
+  `cl_crosshairthickness ${c.thickness}`,
+  `cl_crosshairdot ${c.dot>0?1:0}`,
+  `cl_crosshair_drawoutline ${c.outline}`,
+  `cl_crosshaircolor 5`,
+  `cl_crosshaircolor_r ${rgb[0]}`,
+  `cl_crosshaircolor_g ${rgb[1]}`,
+  `cl_crosshaircolor_b ${rgb[2]}`,
+  `cl_crosshairalpha 255`,
+  `cl_crosshairusealpha 1`
+ ];
+
+ $('commandOutput').value=commands.join('; ');
+ $('codeStatus').textContent='Commands generated. Copy and paste them into the CS2 console.';
+ toast('COMMANDS GENERATED ✓');
+}
+window.generateCommands=generateCommands;
+
+function copyCommands(){
+ if(!$('commandOutput').value)generateCommands();
+ copyText($('commandOutput').value);
+}
+window.copyCommands=copyCommands;
+
+/* DPI CALCULATOR */
+function calculate(){
+ const dpi=Math.max(0,Number($('dpi').value)||0);
+ const sens=Math.max(0,Number($('sens').value)||0);
+ const edpi=Math.round(dpi*sens*100)/100;
+ $('edpi').textContent=edpi;
+ $('statDpi').textContent=dpi;
+ $('statSens').textContent=sens;
+ $('statEdpi').textContent=edpi;
+ $('formula').textContent=dpi+' × '+sens;
+}
+window.calculate=calculate;
+
+function resetCalc(){
+ $('dpi').value=800;
+ $('sens').value=1.25;
+ calculate();
+}
+window.resetCalc=resetCalc;
+
+/* REACTION TRAINER */
+let reactionState='idle',reactionStart=0,reactionTimer=null,best=null,attempts=0;
+
+function reactionClick(){
+ const area=$('reactionArea');
+ const text=$('reactionText');
+ const button=$('reactionButton');
+
+ if(reactionState==='idle'){
+  reactionState='waiting';
+  area.className='reaction-area wait';
+  text.textContent='WAIT FOR GREEN...';
+  button.textContent='WAIT';
+
+  reactionTimer=setTimeout(()=>{
+   reactionState='go';
+   area.className='reaction-area go';
+   text.textContent='CLICK NOW!';
+   button.textContent='CLICK!';
+   reactionStart=performance.now();
+  },1200+Math.random()*2800);
+
+ }else if(reactionState==='waiting'){
+  clearTimeout(reactionTimer);
+  reactionState='idle';
+  area.className='reaction-area';
+  text.textContent='Too early! Try again.';
+  button.textContent='TRY AGAIN';
+
+ }else if(reactionState==='go'){
+  const time=Math.round(performance.now()-reactionStart);
+  attempts++;
+  if(best===null||time<best)best=time;
+  $('reactionResult').textContent=time+' ms';
+  $('bestResult').textContent=best+' ms';
+  $('attempts').textContent=attempts;
+  reactionState='idle';
+  area.className='reaction-area';
+  text.textContent='Nice! Try again.';
+  button.textContent='TRY AGAIN';
+ }
+}
+window.reactionClick=reactionClick;
+
+/* START */
+updateAim();
+calculate();
+generateCommands();
 </script>
-
 </body>
 </html>
